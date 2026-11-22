@@ -129,6 +129,11 @@
         <ProjectReference Include="..\..\KitX Workflow\KitX.ToolKit.Hosting\KitX.ToolKit.Hosting.csproj" />
     <ProjectReference Include="..\..\KitX Workflow\KitX.ToolKit.Contract\KitX.ToolKit.Contract.csproj" />
     <!--
+      The desktop hosts the View protocol's listening end. Not moved into KitX.Core: that project
+      references no ToolKit assembly at all, and ADR-0015 runs the dependency the other way.
+    -->
+    <ProjectReference Include="..\..\KitX Workflow\KitX.ToolKit.View.Server\KitX.ToolKit.View.Server.csproj" />
+    <!--
       The surface editor previews the card this renderer draws, so it lays out against the
       renderer's own metrics instead of a copy. A copy is what it had: 96px slots against the
       renderer's 64, which made the canvas a picture of a card that no phone would ever show.

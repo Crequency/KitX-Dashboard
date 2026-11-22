@@ -18,6 +18,8 @@ using KitX.Core.Contract.Device;
 using KitX.Core.Contract.Plugin;
 using KitX.Core.Contract.Statistics;
 using KitX.Core.Plugin;
+using KitX.ToolKit.Contract.View;
+using KitX.ToolKit.View.Server;
 using KitX.Core.Statistics;
 using KitX.Core.Contract.Tasks;
 using KitX.Dashboard.Names;
@@ -38,6 +40,14 @@ public static class AppFramework
     /// Signal event for graceful exit — replaces busy-wait loop in EnsureExit.
     /// </summary>
     private static readonly ManualResetEventSlim _exitCompleteEvent = new(false);
+
+    /// <summary>The View protocol's listener, when one was configured.</summary>
+    /// <remarks>
+    /// Held here rather than resolved from a container: <see cref="EnsureExit"/> runs at a point
+    /// where nothing will dispose the container, and <c>Environment.Exit(0)</c> at the end of it
+    /// runs no dispose at all. A field is the only owner reachable at that moment.
+    /// </remarks>
+    private static ViewServerHost? _viewServerHost;
 
     public static void ProcessStartupArguments()
     {
@@ -207,6 +217,35 @@ public static class AppFramework
             }
         );
 
+        // The View protocol's listener rides the same signal as the network service, because both
+        // exist for a client that is not there yet. It gets its own thread and its own catch: a
+        // port that is already taken must not take the network service down with it.
+        signalTasksManager.SignalRun(
+            nameof(SignalsNames.MainWindowInitSignal),
+            () =>
+            {
+                new Thread(() =>
+                {
+                    try
+                    {
+                        var web = App.GetService<IConfigService>().AppConfig.Web;
+
+                        _viewServerHost = new ViewServerHost(
+                            App.GetService<Func<IViewChannel>>(),
+                            message => Log.Information(message));
+
+                        _viewServerHost.Start(
+                            web.UserSpecifiedViewServerPort,
+                            networkSystemEnabled: !ConstantTable.SkipNetworkSystemOnStartup);
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Error(ex, $"In {nameof(AppFramework)}.ViewServerStartup: {ex.Message}");
+                    }
+                }).Start();
+            }
+        );
+
         #endregion
 
         #region Initialize StatisticsManager
@@ -293,6 +332,14 @@ public static class AppFramework
                 App.GetService<KitX.Core.Contract.FileWatcher.IFileWatcherService>()?.Clear();
 
                 App.GetService<IConfigService>().SaveAll();
+
+                // Before the log is closed, and synchronously: `Environment.Exit(0)` at the end of
+                // this method runs no dispose at all, so anything left to a container or a
+                // finaliser simply never happens. Stopped before `INetworkService.StopAsync()` so
+                // that this stop's own log line is still written -- the plugins server's is not,
+                // because it stops one line later.
+                _viewServerHost?.Dispose();
+                _viewServerHost = null;
 
                 Log.CloseAndFlush();
 
