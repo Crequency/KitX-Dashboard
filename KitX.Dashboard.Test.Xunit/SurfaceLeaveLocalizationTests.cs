@@ -66,6 +66,13 @@ public class SurfaceLeaveLocalizationTests
         ("Text_Bench_Surface_ClearBody", []),
         ("Text_Bench_Surface_ClearConfirm", []),
         ("Text_Bench_Surface_ClearCancel", []),
+
+        // The ignored-key panel. All three are plain sentences: the key itself is bound beside the
+        // title rather than folded into it, because a key with a brace in it would then be read as a
+        // placeholder by whatever formats the sentence.
+        ("Text_Bench_Surface_IgnoredKeyTitle", []),
+        ("Text_Bench_Surface_IgnoredKeyWhy", []),
+        ("Text_Bench_Surface_IgnoredKeyRemove", []),
     ];
 
     private static readonly Regex Placeholder =

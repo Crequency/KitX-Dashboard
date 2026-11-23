@@ -312,6 +312,9 @@
     <sys:String x:Key="Text_Bench_Surface_ClearBody">このカードの {0} 個の要素がすべて外れます。保存するまで、ディスク上のファイルはそのままです。</sys:String>
     <sys:String x:Key="Text_Bench_Surface_ClearConfirm">空にする</sys:String>
     <sys:String x:Key="Text_Bench_Surface_ClearCancel">キャンセル</sys:String>
+    <sys:String x:Key="Text_Bench_Surface_IgnoredKeyTitle">このセルには読まれないキーがあります</sys:String>
+    <sys:String x:Key="Text_Bench_Surface_IgnoredKeyWhy">編集可能なフィールドは name で送信され、その key は次にこのカードを開いたときに破棄されます。ここで削除できます。残した場合、その瞬間まではファイルに残ります。</sys:String>
+    <sys:String x:Key="Text_Bench_Surface_IgnoredKeyRemove">キーを削除</sys:String>
     <sys:String x:Key="Text_Bench_Surface_Check">確認</sys:String>
     <sys:String x:Key="Text_Bench_Surface_Remove">カードから外す</sys:String>
     <sys:String x:Key="Text_Bench_Surface_WeightOutOfRange">重みは 1 以上にしてください。</sys:String>

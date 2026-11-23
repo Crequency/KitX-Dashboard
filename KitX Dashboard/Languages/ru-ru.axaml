@@ -312,6 +312,9 @@
     <sys:String x:Key="Text_Bench_Surface_ClearBody">Все элементы карточки ({0}) будут сняты. Файл на диске останется прежним до сохранения.</sys:String>
     <sys:String x:Key="Text_Bench_Surface_ClearConfirm">Очистить</sys:String>
     <sys:String x:Key="Text_Bench_Surface_ClearCancel">Отмена</sys:String>
+    <sys:String x:Key="Text_Bench_Surface_IgnoredKeyTitle">У этой ячейки есть ключ, который никто не читает</sys:String>
+    <sys:String x:Key="Text_Bench_Surface_IgnoredKeyWhy">Редактируемое поле отправляется под своим name; его key будет отброшен при следующем открытии этой карточки. Удалите его здесь — или оставьте, и он останется в файле до этого момента.</sys:String>
+    <sys:String x:Key="Text_Bench_Surface_IgnoredKeyRemove">Удалить ключ</sys:String>
     <sys:String x:Key="Text_Bench_Surface_Check">Проверка</sys:String>
     <sys:String x:Key="Text_Bench_Surface_Remove">Убрать с карточки</sys:String>
     <sys:String x:Key="Text_Bench_Surface_WeightOutOfRange">Вес должен быть не меньше 1.</sys:String>

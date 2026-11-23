@@ -312,6 +312,9 @@
     <sys:String x:Key="Text_Bench_Surface_ClearBody">카드의 요소 {0}개가 모두 빠집니다. 저장하기 전까지 디스크의 파일은 그대로입니다.</sys:String>
     <sys:String x:Key="Text_Bench_Surface_ClearConfirm">비우기</sys:String>
     <sys:String x:Key="Text_Bench_Surface_ClearCancel">취소</sys:String>
+    <sys:String x:Key="Text_Bench_Surface_IgnoredKeyTitle">이 칸에는 읽히지 않는 키가 있습니다</sys:String>
+    <sys:String x:Key="Text_Bench_Surface_IgnoredKeyWhy">편집 가능한 필드는 name으로 업로드되고, 그 key는 이 카드를 다음에 열 때 버려집니다. 여기서 제거할 수 있습니다. 남겨 두면 그때까지 파일에 남아 있습니다.</sys:String>
+    <sys:String x:Key="Text_Bench_Surface_IgnoredKeyRemove">키 제거</sys:String>
     <sys:String x:Key="Text_Bench_Surface_Check">확인</sys:String>
     <sys:String x:Key="Text_Bench_Surface_Remove">카드에서 제거</sys:String>
     <sys:String x:Key="Text_Bench_Surface_WeightOutOfRange">가중치는 1 이상이어야 합니다.</sys:String>

@@ -380,7 +380,7 @@
                     BorderBrush="{DynamicResource ControlStrokeColorSecondaryBrush}"
                     BorderThickness="1,0,0,0"
                     Padding="12,0,0,0">
-                <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto">
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto">
                     <TextBlock Grid.Row="0"
                                Text="{DynamicResource Text_Bench_Surface_Properties}"
                                FontWeight="SemiBold"
@@ -440,11 +440,46 @@
                             CommandParameter="{Binding Selected}"
                             Content="{DynamicResource Text_Bench_Surface_Remove}" />
 
-                    <TextBlock Grid.Row="3"
+                    <!--
+                      A key this kind will never read, shown rather than silently kept. It sits above
+                      the check panel because it is a statement about the cell, like the fields above
+                      it, and not about the last save. Deliberately not a SurfaceFieldVM: that type is
+                      "free text or one of a fixed set", and this is neither — it is a value the author
+                      cannot edit here, only decide whether to keep.
+                    -->
+                    <Border Grid.Row="3"
+                            IsVisible="{Binding HasIgnoredKey}"
+                            Background="{DynamicResource SystemFillColorCautionBackgroundBrush}"
+                            CornerRadius="4"
+                            Padding="8"
+                            Margin="0,0,0,16">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="{DynamicResource Text_Bench_Surface_IgnoredKeyTitle}"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding IgnoredKey}"
+                                       FontFamily="Consolas,monospace"
+                                       FontSize="12"
+                                       TextWrapping="Wrap" />
+                            <TextBlock Text="{DynamicResource Text_Bench_Surface_IgnoredKeyWhy}"
+                                       FontSize="11"
+                                       Opacity="0.75"
+                                       TextWrapping="Wrap" />
+                            <Button Classes="danger"
+                                    HorizontalAlignment="Left"
+                                    HorizontalContentAlignment="Center"
+                                    ToolTip.Tip="{DynamicResource Text_Bench_Surface_IgnoredKeyRemove}"
+                                    Command="{Binding RemoveIgnoredKeyCommand}"
+                                    Content="{DynamicResource Text_Bench_Surface_IgnoredKeyRemove}" />
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Grid.Row="4"
                                Text="{DynamicResource Text_Bench_Surface_Check}"
                                FontWeight="SemiBold"
                                Margin="0,0,0,8" />
-                    <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto">
+                    <ScrollViewer Grid.Row="5" VerticalScrollBarVisibility="Auto">
                         <StackPanel Spacing="6">
                             <!-- The editor's own refusal: one gesture, one sentence. -->
                             <Border IsVisible="{Binding HasValidationMessage}"
@@ -485,7 +520,7 @@
                         </StackPanel>
                     </ScrollViewer>
 
-                    <TextBlock Grid.Row="5"
+                    <TextBlock Grid.Row="6"
                                Text="{Binding StatusLine}"
                                FontSize="12"
                                Opacity="0.75"

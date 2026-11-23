@@ -312,6 +312,9 @@
     <sys:String x:Key="Text_Bench_Surface_ClearBody">卡片上的 {0} 个元素都会被移除。不保存的话，磁盘上的文件仍是原样。</sys:String>
     <sys:String x:Key="Text_Bench_Surface_ClearConfirm">清空</sys:String>
     <sys:String x:Key="Text_Bench_Surface_ClearCancel">取消</sys:String>
+    <sys:String x:Key="Text_Bench_Surface_IgnoredKeyTitle">这一格有一个不会被读取的键</sys:String>
+    <sys:String x:Key="Text_Bench_Surface_IgnoredKeyWhy">编辑类字段按 name 上传，它的 key 会在下次打开这张卡时被丢弃。可以在这里移除；留着的话，在那一刻之前它还在文件里。</sys:String>
+    <sys:String x:Key="Text_Bench_Surface_IgnoredKeyRemove">移除这个键</sys:String>
     <sys:String x:Key="Text_Bench_Surface_Check">检查</sys:String>
     <sys:String x:Key="Text_Bench_Surface_Remove">从卡片上移除</sys:String>
     <sys:String x:Key="Text_Bench_Surface_WeightOutOfRange">权重至少为 1。</sys:String>

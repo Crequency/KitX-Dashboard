@@ -195,6 +195,69 @@ public sealed partial class SurfaceEditorViewModel : ViewModelBase
     /// <summary>Whether a cell is selected, and therefore whether there is anything to inspect.</summary>
     public bool HasSelection => _selected is not null;
 
+    /// <summary>
+    /// The <c>key</c> the selected element carries and its kind will never read, or null when there is
+    /// no such key.
+    /// </summary>
+    /// <remarks>
+    /// <para><b>Four kinds, and the list is the validator's, not this file's.</b>
+    /// <see cref="SurfaceValidator"/> sends <c>Input</c>, <c>Number</c>, <c>Select</c> and
+    /// <c>Switch</c> through its editing path, which reports <c>surface.element.key-ignored</c> and
+    /// drops the key; <c>Text</c> and <c>List</c> display a stored value and <c>Button</c> reads none.
+    /// A key on this kind is therefore not wrong yet — it is unreachable, and it disappears the next
+    /// time the document goes through the validator.</para>
+    ///
+    /// <para><b>Why this row exists at all.</b> The canvas draws the element the file holds, not the
+    /// element the validator would keep, so the key is invisible here while being present on disk. An
+    /// author who edits any other property and saves rewrites the file from what the canvas holds —
+    /// and the key is gone, decided by a screen that never showed it. This row is that key being
+    /// shown before it is lost; it is not an edit control, because the file is where the decision
+    /// belongs until somebody makes it.</para>
+    /// </remarks>
+    public string? IgnoredKey =>
+        _selected?.Element is { Key: { Length: > 0 } key } element && ReadsNoKey(element) ? key : null;
+
+    /// <summary>Whether <see cref="IgnoredKey"/> has something to say about the selected cell.</summary>
+    public bool HasIgnoredKey => IgnoredKey is not null;
+
+    /// <summary>The kinds whose <c>key</c> is dropped rather than read.</summary>
+    /// <remarks>
+    /// Written out rather than asked of the validator: the validator's own answer arrives as a
+    /// diagnostic on the next save, which is one save too late for a screen whose job is to show the
+    /// author what is about to happen. The two lists agreeing is a fact about the contract, and the
+    /// test beside <see cref="IgnoredKey"/> is what holds them to it.
+    /// </remarks>
+    private static bool ReadsNoKey(SurfaceElement element) =>
+        element is SurfaceInputElement or SurfaceNumberElement or SurfaceSelectElement or SurfaceSwitchElement;
+
+    /// <summary>Tells the panel to ask <see cref="HasIgnoredKey"/> again.</summary>
+    private void RaiseIgnoredKey()
+    {
+        this.RaisePropertyChanged(nameof(IgnoredKey));
+        this.RaisePropertyChanged(nameof(HasIgnoredKey));
+    }
+
+    /// <summary>
+    /// Takes the unreadable <c>key</c> off the selected element, going through the ordinary edit path
+    /// so the canvas is marked dirty and the last save's findings are dropped like any other change.
+    /// </summary>
+    /// <remarks>
+    /// The one gesture that deletes work, and it is offered only for a key nothing reads. It is not
+    /// done on load: the file is the author's while they edit it (<c>ISurfaceStore</c>, "a query and
+    /// never a gate"), and an editor that strips fields as it opens would be editing behind them.
+    /// </remarks>
+    private void RemoveIgnoredKey()
+    {
+        if (_selected?.Element is not { Key.Length: > 0 } element)
+            return;
+
+        ApplyEdit(element with { Key = null });
+
+        // The row has to go now rather than at the next selection change: this method is the only
+        // path that can make HasIgnoredKey false while the same cell stays selected.
+        BuildFields();
+    }
+
     /// <summary>The selected element's properties, one field each.</summary>
     /// <remarks>
     /// Rebuilt on every selection change and never patched in place: the set of fields <em>is</em> a
@@ -2012,7 +2075,10 @@ public sealed partial class SurfaceEditorViewModel : ViewModelBase
         Fields.Clear();
 
         if (_selected is null)
+        {
+            RaiseIgnoredKey();
             return;
+        }
 
         // The kind first: it decides which of the fields below it exist, and changing it rebuilds
         // this list. It is the property's name in the file, like every other label here.
@@ -2079,6 +2145,8 @@ public sealed partial class SurfaceEditorViewModel : ViewModelBase
                 AddField<SurfaceListElement>("itemSubtitle", e => e.ItemSubtitle, (e, v) => e with { ItemSubtitle = Null(v) });
                 break;
         }
+
+        RaiseIgnoredKey();
     }
 
     /// <summary>Adds one field, reading from and writing to the selected element's current value.</summary>
@@ -2294,6 +2362,7 @@ public sealed partial class SurfaceEditorViewModel : ViewModelBase
         // call it, not what it does.
         ClearCommand = ReactiveCommand.CreateFromTask(ClearFromButton);
         CompressRowsCommand = ReactiveCommand.Create(CompressEmptyRows);
+        RemoveIgnoredKeyCommand = ReactiveCommand.Create(RemoveIgnoredKey);
     }
 
     /// <inheritdoc/>
@@ -2328,4 +2397,12 @@ public sealed partial class SurfaceEditorViewModel : ViewModelBase
 
     /// <summary>Closes up blank rows, renumbering the rest from one.</summary>
     public ReactiveCommand<Unit, Unit> CompressRowsCommand { get; private set; } = null!;
+
+    /// <summary>Takes the unreadable <c>key</c> off the selected cell.</summary>
+    /// <remarks>
+    /// Separate from <see cref="RemoveCommand"/> on purpose: that one takes the whole cell away, and
+    /// the two sit inches apart in the same column. An author clearing a stray field is not asking to
+    /// delete the thing the field was on.
+    /// </remarks>
+    public ReactiveCommand<Unit, Unit> RemoveIgnoredKeyCommand { get; private set; } = null!;
 }

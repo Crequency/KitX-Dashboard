@@ -312,6 +312,9 @@ If this wasn't you, please check your device's security.</sys:String>
     <sys:String x:Key="Text_Bench_Surface_ClearBody">All {0} elements on this card will be taken off it. The file on disk keeps what it has until you save.</sys:String>
     <sys:String x:Key="Text_Bench_Surface_ClearConfirm">Empty it</sys:String>
     <sys:String x:Key="Text_Bench_Surface_ClearCancel">Cancel</sys:String>
+    <sys:String x:Key="Text_Bench_Surface_IgnoredKeyTitle">This cell has a key that nothing reads</sys:String>
+    <sys:String x:Key="Text_Bench_Surface_IgnoredKeyWhy">An edited field uploads under its name; its key is dropped the next time this card is opened. Remove it here, or leave it and it stays in the file until then.</sys:String>
+    <sys:String x:Key="Text_Bench_Surface_IgnoredKeyRemove">Remove the key</sys:String>
     <sys:String x:Key="Text_Bench_Surface_Check">Check</sys:String>
     <sys:String x:Key="Text_Bench_Surface_Remove">Remove from card</sys:String>
     <sys:String x:Key="Text_Bench_Surface_WeightOutOfRange">Weight must be at least 1.</sys:String>
