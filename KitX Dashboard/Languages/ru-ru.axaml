@@ -352,6 +352,7 @@
     <sys:String x:Key="Text_Bench_Diag_element_unknown_field">У {kindName} (`{kind}`) незнакомое поле `{field}`; оно проигнорировано, применено значение по умолчанию.</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_no_key">Отброшен {kindName} (`{kind}`) в строке {row}, вес {weight}: он не привязан к ключу, и имя ключа не задано.</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_unknown_key">Отброшен {kindName} (`{kind}`) в строке {row}, вес {weight}: этот ToolKit не объявляет ключ с именем `{key}`.</sys:String>
+    <sys:String x:Key="Text_Bench_Diag_element_duplicate_key">ключ `{key}` читают {count} элемента; значение покажет только зарегистрированный последним, остальные останутся на карточке пустыми.</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_key_ignored">Оставлен {kindName} (`{kind}`) в строке {row}, вес {weight}: он показывает введённое человеком, а не сохранённое значение; ключ `{key}` игнорируется — задайте `name`, чтобы сказать, под каким именем он выгружается.</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_inert">Отброшен {kindName} (`{kind}`) в строке {row}, вес {weight}: у него нет ни `name`, ни `events`, поэтому он не даёт значения и ничего не отправляет.</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_empty_label">Отброшен {kindName} (`{kind}`) в строке {row}, вес {weight}: у него нет подписи, поэтому нажимать нечего.</sys:String>

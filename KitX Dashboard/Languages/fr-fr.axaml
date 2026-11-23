@@ -352,6 +352,7 @@ Si ce n'était pas vous, veuillez vérifier la sécurité de votre appareil.</sy
     <sys:String x:Key="Text_Bench_Diag_element_unknown_field">{kindName} (`{kind}`) a un champ non reconnu `{field}` ; il a été ignoré et la valeur par défaut appliquée.</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_no_key">{kindName} (`{kind}`) écarté à la rangée {row}, poids {weight} : il n'est lié à aucune clé et aucun nom de clé n'a été fourni.</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_unknown_key">{kindName} (`{kind}`) écarté à la rangée {row}, poids {weight} : le ToolKit ne déclare aucune clé nommée `{key}`.</sys:String>
+    <sys:String x:Key="Text_Bench_Diag_element_duplicate_key">{count} éléments lisent la clé `{key}` ; seul le dernier enregistré affiche sa valeur, les autres restent sur la carte sans rien afficher.</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_key_ignored">{kindName} (`{kind}`) conservé à la rangée {row}, poids {weight} : il montre ce que la personne a saisi, pas une valeur enregistrée ; la clé `{key}` est ignorée — utilisez `name` pour dire sous quel nom il envoie.</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_inert">{kindName} (`{kind}`) écarté à la rangée {row}, poids {weight} : il n'a ni `name` ni `events`, il n'apporte donc aucune valeur et n'en envoie aucune.</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_empty_label">{kindName} (`{kind}`) écarté à la rangée {row}, poids {weight} : il n'a pas de libellé, il n'y a donc rien à cliquer.</sys:String>

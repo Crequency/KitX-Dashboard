@@ -352,6 +352,7 @@ If this wasn't you, please check your device's security.</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_unknown_field">{kindName} has an unrecognised field `{field}`; it was ignored and the default applied.</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_no_key">Dropped {kindName} at row {row}, weight {weight}: it is not bound to a key and no key name was given.</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_unknown_key">Dropped {kindName} at row {row}, weight {weight}: the ToolKit does not declare a key named `{key}`.</sys:String>
+    <sys:String x:Key="Text_Bench_Diag_element_duplicate_key">key `{key}` is read by {count} elements; only the one registered last shows its value, and the rest stay on the card showing nothing.</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_key_ignored">Kept {kindName} at row {row}, weight {weight}: it shows what the person typed, not a stored value; key `{key}` is ignored — use `name` to say what it uploads as.</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_inert">Dropped {kindName} at row {row}, weight {weight}: it has no `name` and no `events`, so it neither contributes a value nor sends one.</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_empty_label">Dropped {kindName} at row {row}, weight {weight}: it has no label, so there is nothing to click.</sys:String>

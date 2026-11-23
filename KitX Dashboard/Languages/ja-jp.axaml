@@ -352,6 +352,7 @@
     <sys:String x:Key="Text_Bench_Diag_element_unknown_field">{kindName}（`{kind}`）に未知のフィールド `{field}` があり、無視して既定値を適用しました。</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_no_key">行 {row}、重み {weight} の {kindName}（`{kind}`）を破棄しました：どのキーにも結び付いておらず、キー名も指定されていません。</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_unknown_key">行 {row}、重み {weight} の {kindName}（`{kind}`）を破棄しました：この ToolKit は `{key}` というキーを宣言していません。</sys:String>
+    <sys:String x:Key="Text_Bench_Diag_element_duplicate_key">{count} 個の要素がキー `{key}` を読んでいます。値を表示するのは最後に登録されたものだけで、残りはカードに残りますが何も表示しません。</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_key_ignored">行 {row}、重み {weight} の {kindName}（`{kind}`）を残しました：表示するのは入力された値で、保存された値ではありません。キー `{key}` は無視します。アップロード時の名前は `name` で指定してください。</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_inert">行 {row}、重み {weight} の {kindName}（`{kind}`）を破棄しました：`name` も `events` もないので、値を提供も発信もしません。</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_empty_label">行 {row}、重み {weight} の {kindName}（`{kind}`）を破棄しました：ラベルがないので、押すものがありません。</sys:String>

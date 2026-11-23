@@ -352,6 +352,7 @@
     <sys:String x:Key="Text_Bench_Diag_element_unknown_field">{kindName}（`{kind}`）有不認得的欄位 `{field}`，已忽略並套用預設值。</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_no_key">已捨棄第 {row} 列、權重 {weight} 的 {kindName}（`{kind}`）：它沒有綁定任何鍵，也沒給出鍵名。</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_unknown_key">已捨棄第 {row} 列、權重 {weight} 的 {kindName}（`{kind}`）：這個工具包沒有宣告名為 `{key}` 的鍵。</sys:String>
+    <sys:String x:Key="Text_Bench_Diag_element_duplicate_key">有 {count} 個元素在讀取鍵 `{key}`；只有最後登記的那個會顯示它的值，其餘的留在卡片上但不顯示任何內容。</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_key_ignored">已保留第 {row} 列、權重 {weight} 的 {kindName}（`{kind}`）：它顯示的是使用者輸入的值，不是已儲存的值，所以鍵 `{key}` 會被忽略——請用 `name` 說明它上傳時的名稱。</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_inert">已捨棄第 {row} 列、權重 {weight} 的 {kindName}（`{kind}`）：它既沒有 `name` 也沒有 `events`，既不提供值也不發聲。</sys:String>
     <sys:String x:Key="Text_Bench_Diag_element_empty_label">已捨棄第 {row} 列、權重 {weight} 的 {kindName}（`{kind}`）：它沒有文字，按了也沒有東西可看。</sys:String>
